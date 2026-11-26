@@ -1,0 +1,48 @@
+/* Native date field, matched to the host's TextInput (28px; 32px on `large`). */
+.os-date {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--v2-text-text-base);
+  background: var(--v2-background-bg-layer-01);
+  border: 1px solid var(--v2-border-border-muted);
+  border-radius: 6px;
+  color-scheme: light dark;
+
+  &.is-large {
+    height: 32px;
+    font-size: 13px;
+    border-radius: 7px;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--v2-border-border-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--v2-border-border-focus);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--v2-state-border-danger);
+  }
+
+  &::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+
+  &:disabled::-webkit-calendar-picker-indicator {
+    cursor: not-allowed;
+  }
+}

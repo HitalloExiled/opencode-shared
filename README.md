@@ -12,6 +12,8 @@ Package: `opencode-shared`, entry `opencode-shared/gui`.
 | `gui/scroll` | `createScrollNav`, `ScrollNav`, `scrollStep` |
 | `gui/states` | `EmptyState`, `ErrorBanner`, `LoadingRow`, `EndMarker` |
 | `gui/chip` | `StatusChip` (`neutral`, `info`, `success`, `warning`, `danger`) |
+| `gui/date-input` | `DateInput` (native date field, `os-date`) |
+| `gui/date-value` | `formatDateValue`, `parseDateValue` (local `aaaa-mm-dd`) |
 | `gui/i18n` | `createI18n`, `supportedLocale`, `useLocale`/`useT` factory, `intlTag`, `formatNumber`, `formatDate` |
 | `gui/panel` | `registerSidePanel`, `createPanelTab`, `panelText` |
 | `gui` | `SHARED_CSS` with every style the components need |

@@ -11,4 +11,6 @@ export * from "./chip";
 export * from "./i18n";
 export * from "./multi-select";
 export * from "./panel";
+export * from "./date-value";
+export * from "./date-input";
 export { SHARED_CSS } from "./css";
