@@ -40,8 +40,13 @@ depend on `opencode-shared` pinned by commit. The parent
 `opencode-tools` vendors this repo as the `shared/` submodule and its
 `setup.sh` runs `npm link` so the plugins use the working tree.
 
-Three-level commit protocol:
+Three-level commit protocol. Every repo works on a branch, never on `main`:
+`git switch -c <type>/<slug>` from an up-to-date `main`, commit there, and merge
+only after the user approves (`git merge --no-ff`). Delete the branch once it is
+merged (local and `origin`) — no dead branches.
 
-1. Commit + push here (tag when the API changes).
-2. Bump the SHA in each affected plugin, commit + push.
-3. Bump the `shared/` pointer in `opencode-tools`, commit + push.
+1. Branch + commits here (tag when the API changes); merge/push `main` on approval.
+2. Bump the SHA in each affected plugin on its branch; approval → merge/push,
+   delete the branch.
+3. Bump the `shared/` pointer in `opencode-tools` on its branch, re-pointing at
+   this repo's new `main` tip; merge/push the parent last.
