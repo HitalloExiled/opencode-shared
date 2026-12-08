@@ -48,6 +48,22 @@ export function serverDump(identity: ServerIdentity): string {
   return lines.join("\n");
 }
 
+/**
+ * Picks the server id a screen loads: the stored choice while it is still
+ * listed, else the session's server, else the builtin server. A screen always
+ * resolves to one origin (or none while the app lists nothing).
+ */
+export function resolveSelection(
+  storedID: string | undefined,
+  sessionServerID: string | undefined,
+  listedIDs: readonly string[],
+  builtinID: string | undefined,
+): string | undefined {
+  if (storedID && listedIDs.includes(storedID)) return storedID;
+  if (sessionServerID && listedIDs.includes(sessionServerID)) return sessionServerID;
+  return builtinID;
+}
+
 /** Merges an app-side `ServerRef`-like object with a server-process block. */
 export function mergeIdentity(
   ref: {

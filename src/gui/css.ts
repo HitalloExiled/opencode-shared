@@ -9,5 +9,6 @@ import { LIST_CSS } from "./list";
 import { STATES_CSS } from "./states";
 import { CHIP_CSS } from "./chip";
 import { DATE_INPUT_CSS } from "./date-input";
+import { SERVER_SELECT_CSS } from "./server-select";
 
-export const SHARED_CSS = `${SCROLL_CSS}${LIST_CSS}${STATES_CSS}${CHIP_CSS}${DATE_INPUT_CSS}`;
+export const SHARED_CSS = `${SCROLL_CSS}${LIST_CSS}${STATES_CSS}${CHIP_CSS}${DATE_INPUT_CSS}${SERVER_SELECT_CSS}`;

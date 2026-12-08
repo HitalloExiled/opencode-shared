@@ -24,6 +24,12 @@ export declare function hostOf(url: string | undefined): string | undefined;
 export declare function serverLabel(identity: ServerIdentity, fallback?: string): string;
 /** A multi-line technical dump of the known fields, for the tooltip. */
 export declare function serverDump(identity: ServerIdentity): string;
+/**
+ * Picks the server id a screen loads: the stored choice while it is still
+ * listed, else the session's server, else the builtin server. A screen always
+ * resolves to one origin (or none while the app lists nothing).
+ */
+export declare function resolveSelection(storedID: string | undefined, sessionServerID: string | undefined, listedIDs: readonly string[], builtinID: string | undefined): string | undefined;
 /** Merges an app-side `ServerRef`-like object with a server-process block. */
 export declare function mergeIdentity(ref: {
     name?: string | undefined;
