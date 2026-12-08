@@ -28,6 +28,24 @@ export function EmptyState(props: EmptyStateProps) {
   );
 }
 
+/**
+ * RPC failures arrive as plain decoded objects (`{ _tag, type, message }`)
+ * instead of `Error` instances, so `String(e)` renders "[object Object]" in a
+ * banner. Pull the most human-readable field instead; callers keep their own
+ * i18n fallback for the degenerate shape.
+ */
+export function rpcErrorMessage(error: unknown): string {
+  if (error instanceof Error) return error.message || String(error);
+  if (typeof error === "string") return error;
+  if (error && typeof error === "object") {
+    const e = error as { message?: unknown; type?: unknown; _tag?: unknown };
+    if (typeof e.message === "string" && e.message) return e.message;
+    if (typeof e.type === "string" && e.type) return e.type;
+    if (typeof e._tag === "string" && e._tag) return e._tag;
+  }
+  return String(error);
+}
+
 export type ErrorBannerProps = {
   message: string;
   retryLabel?: string;

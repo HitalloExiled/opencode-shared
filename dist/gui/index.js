@@ -1,115 +1,115 @@
-import { createComponent as v, insert as s, memo as E, template as b, effect as _, className as P, setAttribute as p, delegateEvents as j, addEventListener as J, use as Q } from "solid-js/web";
-import { Show as w, createSignal as R, createEffect as K, onCleanup as X, createMemo as A, onMount as Z } from "solid-js";
-import { usePlugin as D, Panel as ee, Command as te, MenuItem as re } from "@opencode/plugin/gui";
-const ne = 48, oe = 48;
-function ae(e) {
-  return Math.max(ne, e - oe);
+import { createComponent as b, insert as c, memo as L, template as m, effect as y, className as I, setAttribute as p, delegateEvents as j, addEventListener as J, use as Q } from "solid-js/web";
+import { Show as w, createSignal as N, createEffect as U, onCleanup as X, For as Z, createMemo as T, onMount as ee } from "solid-js";
+import { usePlugin as z, Panel as te, Command as re, MenuItem as ne } from "@opencode/plugin/gui";
+const oe = 48, ae = 48;
+function le(e) {
+  return Math.max(oe, e - ae);
 }
-const le = ".os-scroll{scrollbar-width:thin;scrollbar-color:var(--v2-border-border-strong) transparent;scroll-behavior:smooth}.os-scroll::-webkit-scrollbar{width:10px}.os-scroll::-webkit-scrollbar-thumb{background:var(--v2-border-border-strong);border-radius:8px;border:3px solid transparent;background-clip:padding-box}.os-scroll:focus-visible{outline:2px solid var(--v2-border-border-focus);outline-offset:-2px}.os-scroll-btn{position:absolute;left:50%;transform:translate(-50%);z-index:10;display:flex}.os-scroll-btn.is-top{top:8px}.os-scroll-btn.is-bottom{bottom:8px}.os-scroll-btn [data-component=icon-button-v2]{box-shadow:var(--v2-elevation-raised)}.os-scroll-sentinel{height:1px;flex:0 0 auto}";
-var ie = /* @__PURE__ */ b('<div class="os-scroll-btn is-top">'), se = /* @__PURE__ */ b('<div class="os-scroll-btn is-bottom">');
-const ce = 24, de = 200, ue = "input, textarea, select, [contenteditable='true'], [contenteditable=''], [role='textbox']";
-function qe(e) {
-  const r = e.edge ?? ce, n = e.margin ?? de;
-  let t, i, o, d, g, x = 0, c = 0;
-  const [f, h] = R(!1), [$, H] = R(!0), [M, I] = R(!1), O = () => {
-    var l;
-    return (((l = e.visible) == null ? void 0 : l.call(e)) ?? !0) && document.visibilityState === "visible";
-  }, T = () => e.hasMore() && !e.loadingMore() && O(), C = () => {
-    if (!t) return;
-    const l = t.scrollHeight - t.clientHeight;
-    h(l > 1), H(t.scrollTop <= r), I(t.scrollTop >= l - r);
-  }, L = () => {
-    x || (x = requestAnimationFrame(() => {
-      x = 0, C();
+const ie = ".os-scroll{scrollbar-width:thin;scrollbar-color:var(--v2-border-border-strong) transparent;scroll-behavior:smooth}.os-scroll::-webkit-scrollbar{width:10px}.os-scroll::-webkit-scrollbar-thumb{background:var(--v2-border-border-strong);border-radius:8px;border:3px solid transparent;background-clip:padding-box}.os-scroll:focus-visible{outline:2px solid var(--v2-border-border-focus);outline-offset:-2px}.os-scroll-btn{position:absolute;left:50%;transform:translate(-50%);z-index:10;display:flex}.os-scroll-btn.is-top{top:8px}.os-scroll-btn.is-bottom{bottom:8px}.os-scroll-btn [data-component=icon-button-v2]{box-shadow:var(--v2-elevation-raised)}.os-scroll-sentinel{height:1px;flex:0 0 auto}";
+var se = /* @__PURE__ */ m('<div class="os-scroll-btn is-top">'), ce = /* @__PURE__ */ m('<div class="os-scroll-btn is-bottom">');
+const de = 24, ue = 200, ve = "input, textarea, select, [contenteditable='true'], [contenteditable=''], [role='textbox']";
+function Ze(e) {
+  const t = e.edge ?? de, n = e.margin ?? ue;
+  let r, a, o, d, x, u = 0, s = 0;
+  const [g, h] = N(!1), [k, H] = N(!0), [B, P] = N(!1), O = () => {
+    var i;
+    return (((i = e.visible) == null ? void 0 : i.call(e)) ?? !0) && document.visibilityState === "visible";
+  }, E = () => e.hasMore() && !e.loadingMore() && O(), S = () => {
+    if (!r) return;
+    const i = r.scrollHeight - r.clientHeight;
+    h(i > 1), H(r.scrollTop <= t), P(r.scrollTop >= i - t);
+  }, D = () => {
+    u || (u = requestAnimationFrame(() => {
+      u = 0, S();
     }));
-  }, a = () => {
-    c || (c = requestAnimationFrame(() => {
-      if (c = 0, !t || !i || !T()) return;
-      const l = t.getBoundingClientRect();
-      i.getBoundingClientRect().top <= l.bottom + n && e.loadMore();
+  }, l = () => {
+    s || (s = requestAnimationFrame(() => {
+      if (s = 0, !r || !a || !E()) return;
+      const i = r.getBoundingClientRect();
+      a.getBoundingClientRect().top <= i.bottom + n && e.loadMore();
     }));
-  }, u = (l) => t == null ? void 0 : t.scrollTo({
-    top: l,
+  }, v = (i) => r == null ? void 0 : r.scrollTo({
+    top: i,
     behavior: "smooth"
-  }), m = () => t == null ? void 0 : t.focus({
+  }), f = () => r == null ? void 0 : r.focus({
     preventScroll: !0
-  }), S = () => {
-    const l = t;
-    if (!l) return;
-    const y = l.style.scrollBehavior;
-    l.style.scrollBehavior = "auto", l.scrollTop = 0, l.style.scrollBehavior = y;
-  }, z = () => {
-    u(0), m();
-  }, k = () => {
-    t && (u(t.scrollHeight), T() && e.loadMore(), m());
-  }, F = (l) => l instanceof HTMLElement && l.closest(ue) !== null, N = (l) => {
-    if (l.defaultPrevented || l.altKey || l.ctrlKey || l.metaKey || F(l.target) || !t || t.scrollHeight <= t.clientHeight) return;
-    const y = ae(t.clientHeight);
-    switch (l.key) {
+  }), C = () => {
+    const i = r;
+    if (!i) return;
+    const $ = i.style.scrollBehavior;
+    i.style.scrollBehavior = "auto", i.scrollTop = 0, i.style.scrollBehavior = $;
+  }, M = () => {
+    v(0), f();
+  }, _ = () => {
+    r && (v(r.scrollHeight), E() && e.loadMore(), f());
+  }, R = (i) => i instanceof HTMLElement && i.closest(ve) !== null, F = (i) => {
+    if (i.defaultPrevented || i.altKey || i.ctrlKey || i.metaKey || R(i.target) || !r || r.scrollHeight <= r.clientHeight) return;
+    const $ = le(r.clientHeight);
+    switch (i.key) {
       case "Home":
-        l.preventDefault(), u(0);
+        i.preventDefault(), v(0);
         break;
       case "End":
-        l.preventDefault(), u(t.scrollHeight), T() && e.loadMore();
+        i.preventDefault(), v(r.scrollHeight), E() && e.loadMore();
         break;
       case "PageUp":
-        l.preventDefault(), u(Math.max(0, t.scrollTop - y));
+        i.preventDefault(), v(Math.max(0, r.scrollTop - $));
         break;
       case "PageDown":
-        l.preventDefault(), u(Math.min(t.scrollHeight, t.scrollTop + y));
+        i.preventDefault(), v(Math.min(r.scrollHeight, r.scrollTop + $));
         break;
       default:
         return;
     }
-  }, U = () => {
-    if (g == null || g(), g = void 0, !t) return;
-    const l = t, y = () => L();
-    l.addEventListener("scroll", y, {
+  }, K = () => {
+    if (x == null || x(), x = void 0, !r) return;
+    const i = r, $ = () => D();
+    i.addEventListener("scroll", $, {
       passive: !0
-    }), g = () => l.removeEventListener("scroll", y), d == null || d.disconnect(), d = new ResizeObserver(L), d.observe(t), o == null || o.disconnect(), o = new IntersectionObserver((Y) => {
-      Y.some((G) => G.isIntersecting) && T() && e.loadMore();
+    }), x = () => i.removeEventListener("scroll", $), d == null || d.disconnect(), d = new ResizeObserver(D), d.observe(r), o == null || o.disconnect(), o = new IntersectionObserver((Y) => {
+      Y.some((G) => G.isIntersecting) && E() && e.loadMore();
     }, {
-      root: t,
+      root: r,
       rootMargin: `${n}px 0px`
-    }), i && o.observe(i), C();
-  }, q = (l) => {
-    t = l, U();
-  }, W = (l) => {
-    i = l, o && o.observe(l);
+    }), a && o.observe(a), S();
+  }, q = (i) => {
+    r = i, K();
+  }, W = (i) => {
+    a = i, o && o.observe(i);
   };
-  return K(() => {
-    var l, y;
-    e.hasMore(), e.loadingMore(), (l = e.visible) == null || l.call(e), (y = e.items) == null || y.call(e), L(), a();
+  return U(() => {
+    var i, $;
+    e.hasMore(), e.loadingMore(), (i = e.visible) == null || i.call(e), ($ = e.items) == null || $.call(e), D(), l();
   }), X(() => {
-    g == null || g(), d == null || d.disconnect(), o == null || o.disconnect(), cancelAnimationFrame(x), cancelAnimationFrame(c);
+    x == null || x(), d == null || d.disconnect(), o == null || o.disconnect(), cancelAnimationFrame(u), cancelAnimationFrame(s);
   }), {
     ref: q,
     sentinelRef: W,
-    scrollable: f,
-    atTop: $,
-    atBottom: M,
-    measure: C,
-    reset: S,
-    toTop: z,
-    toBottom: k,
-    onKeyDown: N
+    scrollable: g,
+    atTop: k,
+    atBottom: B,
+    measure: S,
+    reset: C,
+    toTop: M,
+    toBottom: _,
+    onKeyDown: F
   };
 }
-function We(e) {
-  const r = D();
-  return [v(w, {
+function et(e) {
+  const t = z();
+  return [b(w, {
     get when() {
-      return E(() => !!e.nav.scrollable())() && !e.nav.atTop();
+      return L(() => !!e.nav.scrollable())() && !e.nav.atTop();
     },
     get children() {
-      var n = ie();
-      return s(n, v(r.ui.Tooltip, {
+      var n = se();
+      return c(n, b(t.ui.Tooltip, {
         get value() {
           return e.topLabel;
         },
         keys: ["Home"],
         get children() {
-          return v(r.ui.IconButton, {
+          return b(t.ui.IconButton, {
             get icon() {
               return e.topIcon ?? "arrow-up";
             },
@@ -125,19 +125,19 @@ function We(e) {
         }
       })), n;
     }
-  }), v(w, {
+  }), b(w, {
     get when() {
-      return E(() => !!e.nav.scrollable())() && !e.nav.atBottom();
+      return L(() => !!e.nav.scrollable())() && !e.nav.atBottom();
     },
     get children() {
-      var n = se();
-      return s(n, v(r.ui.Tooltip, {
+      var n = ce();
+      return c(n, b(t.ui.Tooltip, {
         get value() {
           return e.bottomLabel;
         },
         keys: ["End"],
         get children() {
-          return v(r.ui.IconButton, {
+          return b(t.ui.IconButton, {
             get icon() {
               return e.bottomIcon ?? "arrow-down-to-line";
             },
@@ -155,49 +155,60 @@ function We(e) {
     }
   })];
 }
-const ve = le, me = ".os-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 10px;color:var(--v2-text-text-muted)}.os-empty-icon{color:var(--v2-text-text-faint)}.os-empty-title{font-weight:600;color:var(--v2-text-text-base)}.os-empty-hint{font-size:11.5px;line-height:1.45}.os-error{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 10px;border-radius:6px;color:var(--v2-state-fg-danger);background:var(--v2-state-bg-danger);border:1px solid var(--v2-state-border-danger);white-space:pre-wrap}.os-error-text{font-size:12px;line-height:1.45;overflow-wrap:anywhere}.os-loading{display:flex;align-items:center;gap:8px;padding:8px 2px;color:var(--v2-text-text-muted)}.os-end{color:var(--v2-text-text-faint);font-size:10px;text-align:center;padding:4px 0 8px}";
-var be = /* @__PURE__ */ b("<div class=os-empty><div class=os-empty-title>"), ge = /* @__PURE__ */ b("<div class=os-empty-hint>"), fe = /* @__PURE__ */ b("<div class=os-error role=alert><span class=os-error-text>"), xe = /* @__PURE__ */ b("<div><span>"), he = /* @__PURE__ */ b("<div class=os-end>");
-function Ye(e) {
-  const r = D();
+const be = ie, me = ".os-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 10px;color:var(--v2-text-text-muted)}.os-empty-icon{color:var(--v2-text-text-faint)}.os-empty-title{font-weight:600;color:var(--v2-text-text-base)}.os-empty-hint{font-size:11.5px;line-height:1.45}.os-error{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 10px;border-radius:6px;color:var(--v2-state-fg-danger);background:var(--v2-state-bg-danger);border:1px solid var(--v2-state-border-danger);white-space:pre-wrap}.os-error-text{font-size:12px;line-height:1.45;overflow-wrap:anywhere}.os-loading{display:flex;align-items:center;gap:8px;padding:8px 2px;color:var(--v2-text-text-muted)}.os-end{color:var(--v2-text-text-faint);font-size:10px;text-align:center;padding:4px 0 8px}";
+var ge = /* @__PURE__ */ m("<div class=os-empty><div class=os-empty-title>"), fe = /* @__PURE__ */ m("<div class=os-empty-hint>"), xe = /* @__PURE__ */ m("<div class=os-error role=alert><span class=os-error-text>"), he = /* @__PURE__ */ m("<div><span>"), pe = /* @__PURE__ */ m("<div class=os-end>");
+function tt(e) {
+  const t = z();
   return (() => {
-    var n = be(), t = n.firstChild;
-    return s(n, v(w, {
+    var n = ge(), r = n.firstChild;
+    return c(n, b(w, {
       get when() {
         return e.icon;
       },
-      children: (i) => v(r.ui.Icon, {
+      children: (a) => b(t.ui.Icon, {
         get name() {
-          return i();
+          return a();
         },
         size: "large",
         class: "os-empty-icon"
       })
-    }), t), s(t, () => e.title), s(n, v(w, {
+    }), r), c(r, () => e.title), c(n, b(w, {
       get when() {
         return e.hint;
       },
-      children: (i) => (() => {
-        var o = ge();
-        return s(o, i), o;
+      children: (a) => (() => {
+        var o = fe();
+        return c(o, a), o;
       })()
     }), null), n;
   })();
 }
-function Ge(e) {
-  const r = D();
+function rt(e) {
+  if (e instanceof Error) return e.message || String(e);
+  if (typeof e == "string") return e;
+  if (e && typeof e == "object") {
+    const t = e;
+    if (typeof t.message == "string" && t.message) return t.message;
+    if (typeof t.type == "string" && t.type) return t.type;
+    if (typeof t._tag == "string" && t._tag) return t._tag;
+  }
+  return String(e);
+}
+function nt(e) {
+  const t = z();
   return (() => {
-    var n = fe(), t = n.firstChild;
-    return s(t, () => e.message), s(n, v(w, {
+    var n = xe(), r = n.firstChild;
+    return c(r, () => e.message), c(n, b(w, {
       get when() {
-        return E(() => !!e.retryLabel)() && e.onRetry;
+        return L(() => !!e.retryLabel)() && e.onRetry;
       },
       get children() {
-        return v(r.ui.Button, {
+        return b(t.ui.Button, {
           size: "small",
           variant: "ghost",
           onClick: () => {
-            var i;
-            return (i = e.onRetry) == null ? void 0 : i.call(e);
+            var a;
+            return (a = e.onRetry) == null ? void 0 : a.call(e);
           },
           get children() {
             return e.retryLabel;
@@ -207,72 +218,134 @@ function Ge(e) {
     }), null), n;
   })();
 }
-function Je(e) {
-  const r = D();
+function ot(e) {
+  const t = z();
   return (() => {
-    var n = xe(), t = n.firstChild;
-    return s(n, v(r.ui.Loader, {
+    var n = he(), r = n.firstChild;
+    return c(n, b(t.ui.Loader, {
       size: "small"
-    }), t), s(t, () => e.label), _(() => P(n, e.class ? `os-loading ${e.class}` : "os-loading")), n;
+    }), r), c(r, () => e.label), y(() => I(n, e.class ? `os-loading ${e.class}` : "os-loading")), n;
   })();
 }
-function Qe(e) {
+function at(e) {
   return (() => {
-    var r = he();
-    return s(r, () => e.label), r;
+    var t = pe();
+    return c(t, () => e.label), t;
   })();
 }
-const pe = me, we = ".os-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:600;line-height:1.6;white-space:nowrap;background:var(--v2-overlay-simple-overlay-pressed);color:var(--v2-text-text-muted);border:1px solid transparent}.os-chip.is-info{background:var(--v2-state-bg-info);color:var(--v2-state-fg-info);border-color:var(--v2-state-border-info)}.os-chip.is-success{background:var(--v2-state-bg-success);color:var(--v2-state-fg-success);border-color:var(--v2-state-border-success)}.os-chip.is-warning{background:var(--v2-state-bg-warning);color:var(--v2-state-fg-warning);border-color:var(--v2-state-border-warning)}.os-chip.is-danger{background:var(--v2-state-bg-danger);color:var(--v2-state-fg-danger);border-color:var(--v2-state-border-danger)}";
-var ye = /* @__PURE__ */ b("<span>");
-function Xe(e) {
-  const r = () => {
+const we = me, ye = ".os-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:600;line-height:1.6;white-space:nowrap;background:var(--v2-overlay-simple-overlay-pressed);color:var(--v2-text-text-muted);border:1px solid transparent}.os-chip.is-info{background:var(--v2-state-bg-info);color:var(--v2-state-fg-info);border-color:var(--v2-state-border-info)}.os-chip.is-success{background:var(--v2-state-bg-success);color:var(--v2-state-fg-success);border-color:var(--v2-state-border-success)}.os-chip.is-warning{background:var(--v2-state-bg-warning);color:var(--v2-state-fg-warning);border-color:var(--v2-state-border-warning)}.os-chip.is-danger{background:var(--v2-state-bg-danger);color:var(--v2-state-fg-danger);border-color:var(--v2-state-border-danger)}";
+var $e = /* @__PURE__ */ m("<span>");
+function lt(e) {
+  const t = () => {
     const n = e.tone ?? "neutral";
     return `os-chip${n === "neutral" ? "" : ` is-${n}`}${e.class ? ` ${e.class}` : ""}`;
   };
   return (() => {
-    var n = ye();
-    return s(n, () => e.label), _((t) => {
-      var i = r(), o = e.title;
-      return i !== t.e && P(n, t.e = i), o !== t.t && p(n, "title", t.t = o), t;
+    var n = $e();
+    return c(n, () => e.label), y((r) => {
+      var a = t(), o = e.title;
+      return a !== r.e && I(n, r.e = a), o !== r.t && p(n, "title", r.t = o), r;
     }, {
       e: void 0,
       t: void 0
     }), n;
   })();
 }
-const $e = we;
-function ke(e) {
+const ke = ye;
+function _e(e) {
+  if (e)
+    try {
+      return new URL(e).host;
+    } catch {
+      return;
+    }
+}
+function Se(e, t, n, r) {
+  return e && n.includes(e) ? e : t && n.includes(t) ? t : r;
+}
+const Ce = ".os-server-select{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding:2px 8px;border-radius:6px;border:1px solid var(--v2-border-border-muted);background:var(--v2-background-bg-layer-01);color:var(--v2-text-text-base);font-size:11px;font-weight:500;line-height:1.5;cursor:pointer;white-space:nowrap}.os-server-select:hover{border-color:var(--v2-border-border-strong)}.os-server-select:focus-visible{outline:none;border-color:var(--v2-border-border-focus)}";
+var Te = /* @__PURE__ */ m("<select>"), Ee = /* @__PURE__ */ m("<option>");
+const Le = Ce;
+function it(e) {
+  const t = z(), n = T(() => t.servers.list().map((u) => t.servers.get(u)).filter((u) => u !== void 0)), [r, a] = t.storage.memory(`server-selection.${e}`, {
+    initial: {
+      serverID: null
+    }
+  }), o = T(() => {
+    var u, s, g;
+    return Se(r.serverID ?? void 0, (s = (u = t.sessions.current()) == null ? void 0 : u.server) == null ? void 0 : s.id, n().map((h) => h.id), (g = n().find((h) => h.builtin)) == null ? void 0 : g.id);
+  }), d = T(() => {
+    const u = o();
+    return u === void 0 ? void 0 : n().find((s) => s.id === u);
+  });
+  return {
+    servers: n,
+    server: d,
+    selectedID: o,
+    select: (u) => {
+      a((s) => {
+        s.serverID = u;
+      });
+    }
+  };
+}
+function st(e) {
+  const t = (n) => n.name ?? _e(n.url) ?? e.fallback ?? n.id;
+  return (() => {
+    var n = Te();
+    return n.addEventListener("change", (r) => {
+      const a = r.currentTarget.value;
+      a && e.selection.select(a);
+    }), c(n, b(Z, {
+      get each() {
+        return e.selection.servers();
+      },
+      children: (r) => (() => {
+        var a = Ee();
+        return c(a, () => t(r)), y(() => a.value = r.id), a;
+      })()
+    })), y((r) => {
+      var a = `os-server-select${e.class ? ` ${e.class}` : ""}`, o = e.label, d = e.label;
+      return a !== r.e && I(n, r.e = a), o !== r.t && p(n, "aria-label", r.t = o), d !== r.a && p(n, "title", r.a = d), r;
+    }, {
+      e: void 0,
+      t: void 0,
+      a: void 0
+    }), y(() => n.value = e.selection.selectedID() ?? ""), n;
+  })();
+}
+function ze(e) {
   return (e ?? "").trim().toLowerCase().replace(/[-_]/g, "").startsWith("pt") ? "pt-br" : "en-us";
 }
-function _e(e) {
+function De(e) {
   return e === "pt-br" ? "pt-BR" : "en-US";
 }
-function Ce(e, r) {
-  return e.replace(/\{(\d+)\}/g, (n, t) => String(r[Number(t)] ?? ""));
+function Me(e, t) {
+  return e.replace(/\{(\d+)\}/g, (n, r) => String(t[Number(r)] ?? ""));
 }
-function Ze(e, r) {
-  const n = { "en-us": e, "pt-br": r }, t = () => {
-    const d = D();
-    return A(() => ke(d.locale.locale()));
+function ct(e, t) {
+  const n = { "en-us": e, "pt-br": t }, r = () => {
+    const d = z();
+    return T(() => ze(d.locale.locale()));
   };
-  return { useLocale: t, useI18nTag: () => {
-    const d = t();
-    return A(() => _e(d()));
+  return { useLocale: r, useI18nTag: () => {
+    const d = r();
+    return T(() => De(d()));
   }, useT: () => {
-    const d = t();
-    return (g, ...x) => {
-      const f = n[d()][g] ?? (typeof x[0] == "string" ? x[0] : g);
-      return Ce(f, x);
+    const d = r();
+    return (x, ...u) => {
+      const g = n[d()][x] ?? (typeof u[0] == "string" ? u[0] : x);
+      return Me(g, u);
     };
   }, tables: n };
 }
-function et(e, r, n) {
-  return new Intl.NumberFormat(r, n).format(e);
+function dt(e, t, n) {
+  return new Intl.NumberFormat(t, n).format(e);
 }
-function tt(e, r, n) {
-  return new Intl.DateTimeFormat(r, n).format(e);
+function ut(e, t, n) {
+  return new Intl.DateTimeFormat(t, n).format(e);
 }
-var Se = /* @__PURE__ */ b('<span class="oc-ms-btn-label is-placeholder">'), Te = /* @__PURE__ */ b("<span class=oc-ms-tags>"), Ee = /* @__PURE__ */ b("<span class=oc-ms-caret aria-hidden=true>"), Le = /* @__PURE__ */ b("<span class=oc-ms-x role=button tabindex=0><span class=oc-ms-clear aria-hidden=true>×"), ze = /* @__PURE__ */ b("<div class=oc-ms-empty>"), De = /* @__PURE__ */ b(`<div><style>
+var Ie = /* @__PURE__ */ m('<span class="oc-ms-btn-label is-placeholder">'), Be = /* @__PURE__ */ m("<span class=oc-ms-tags>"), Pe = /* @__PURE__ */ m("<span class=oc-ms-caret aria-hidden=true>"), Ae = /* @__PURE__ */ m("<span class=oc-ms-x role=button tabindex=0><span class=oc-ms-clear aria-hidden=true>×"), He = /* @__PURE__ */ m("<div class=oc-ms-empty>"), Re = /* @__PURE__ */ m(`<div><style>
 .oc-ms { position: relative; }
 .oc-ms .oc-ms-row { display: flex; gap: 4px; align-items: stretch; }
 .oc-ms .oc-ms-btn {
@@ -406,75 +479,75 @@ var Se = /* @__PURE__ */ b('<span class="oc-ms-btn-label is-placeholder">'), Te 
 }
 .oc-ms .oc-ms-option span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .oc-ms .oc-ms-divider { height: 1px; margin: 4px 2px; background: var(--v2-border-border-muted); }
-</style><div class=oc-ms-row><button class=oc-ms-btn type=button><div class=oc-ms-btn-content></div></button></div><div><div class=oc-ms-head><span></span></div><div class=oc-ms-search><input type=text class=oc-ms-search-input></div><div class=oc-ms-list>`), Me = /* @__PURE__ */ b("<span class=oc-ms-tag>"), Ie = /* @__PURE__ */ b('<span class="oc-ms-tag oc-ms-tag-more">+'), Be = /* @__PURE__ */ b("<label class=oc-ms-option><input type=checkbox><span>"), Pe = /* @__PURE__ */ b("<div class=oc-ms-divider>");
-const V = (e, r) => e.toLowerCase().includes(r.toLowerCase());
-function rt(e) {
-  const r = D(), n = (c) => {
-    var f;
-    return ((f = e.display) == null ? void 0 : f.call(e, c)) ?? c;
-  }, t = A(() => e.openFilter() === e.which), i = (c, f) => {
+</style><div class=oc-ms-row><button class=oc-ms-btn type=button><div class=oc-ms-btn-content></div></button></div><div><div class=oc-ms-head><span></span></div><div class=oc-ms-search><input type=text class=oc-ms-search-input></div><div class=oc-ms-list>`), Fe = /* @__PURE__ */ m("<span class=oc-ms-tag>"), Ne = /* @__PURE__ */ m('<span class="oc-ms-tag oc-ms-tag-more">+'), Oe = /* @__PURE__ */ m("<label class=oc-ms-option><input type=checkbox><span>"), Ve = /* @__PURE__ */ m("<div class=oc-ms-divider>");
+const V = (e, t) => e.toLowerCase().includes(t.toLowerCase());
+function vt(e) {
+  const t = z(), n = (s) => {
+    var g;
+    return ((g = e.display) == null ? void 0 : g.call(e, s)) ?? s;
+  }, r = T(() => e.openFilter() === e.which), a = (s, g) => {
     const h = e.value();
-    f ? e.onValueChange(h.includes(c) ? h : [...h, c]) : e.onValueChange(h.filter(($) => $ !== c));
-  }, o = () => e.onValueChange([]), [d, g] = R("");
-  K(() => {
-    t() || g("");
+    g ? e.onValueChange(h.includes(s) ? h : [...h, s]) : e.onValueChange(h.filter((k) => k !== s));
+  }, o = () => e.onValueChange([]), [d, x] = N("");
+  U(() => {
+    r() || x("");
   });
-  const x = A(() => {
-    const c = d().trim();
-    return c ? e.options.filter((f) => V(f, c) || V(n(f), c)) : e.options;
+  const u = T(() => {
+    const s = d().trim();
+    return s ? e.options.filter((g) => V(g, s) || V(n(g), s)) : e.options;
   });
   return (() => {
-    var c = De(), f = c.firstChild, h = f.nextSibling, $ = h.firstChild, H = $.firstChild, M = h.nextSibling, I = M.firstChild, O = I.firstChild, T = I.nextSibling, C = T.firstChild, L = T.nextSibling;
-    return J($, "click", e.onOpenChange, !0), s(H, v(w, {
+    var s = Re(), g = s.firstChild, h = g.nextSibling, k = h.firstChild, H = k.firstChild, B = h.nextSibling, P = B.firstChild, O = P.firstChild, E = P.nextSibling, S = E.firstChild, D = E.nextSibling;
+    return J(k, "click", e.onOpenChange, !0), c(H, b(w, {
       get when() {
         return e.value().length === 0;
       },
       get children() {
-        var a = Se();
-        return s(a, () => e.placeholder), a;
+        var l = Ie();
+        return c(l, () => e.placeholder), l;
       }
-    }), null), s(H, v(w, {
+    }), null), c(H, b(w, {
       get when() {
         return e.value().length > 0;
       },
       get children() {
-        var a = Te();
-        return s(a, () => e.value().slice(0, 2).map((u) => (() => {
-          var m = Me();
-          return s(m, () => n(u)), m;
-        })()), null), s(a, (() => {
-          var u = E(() => e.value().length > 2);
-          return () => u() && (() => {
-            var m = Ie();
-            return m.firstChild, s(m, () => e.value().length - 2, null), m;
+        var l = Be();
+        return c(l, () => e.value().slice(0, 2).map((v) => (() => {
+          var f = Fe();
+          return c(f, () => n(v)), f;
+        })()), null), c(l, (() => {
+          var v = L(() => e.value().length > 2);
+          return () => v() && (() => {
+            var f = Ne();
+            return f.firstChild, c(f, () => e.value().length - 2, null), f;
           })();
-        })(), null), a;
+        })(), null), l;
       }
-    }), null), s($, v(w, {
+    }), null), c(k, b(w, {
       get when() {
         return e.value().length === 0;
       },
       get children() {
-        return Ee();
+        return Pe();
       }
-    }), null), s($, v(w, {
+    }), null), c(k, b(w, {
       get when() {
         return e.value().length > 0;
       },
       get children() {
-        var a = Le();
-        return a.$$keydown = (u) => {
-          (u.key === "Enter" || u.key === " ") && (u.preventDefault(), u.stopPropagation(), o());
-        }, a.$$click = (u) => {
-          u.stopPropagation(), o();
-        }, _(() => p(a, "aria-label", e.t("filter.clearLabel", e.label))), a;
+        var l = Ae();
+        return l.$$keydown = (v) => {
+          (v.key === "Enter" || v.key === " ") && (v.preventDefault(), v.stopPropagation(), o());
+        }, l.$$click = (v) => {
+          v.stopPropagation(), o();
+        }, y(() => p(l, "aria-label", e.t("filter.clearLabel", e.label))), l;
       }
-    }), null), s(O, () => e.label), s(I, v(w, {
+    }), null), c(O, () => e.label), c(P, b(w, {
       get when() {
         return e.value().length > 0;
       },
       get children() {
-        return v(r.ui.Button, {
+        return b(t.ui.Button, {
           size: "small",
           variant: "ghost",
           onClick: o,
@@ -483,26 +556,26 @@ function rt(e) {
           }
         });
       }
-    }), null), C.$$input = (a) => g(a.target.value), s(L, v(w, {
+    }), null), S.$$input = (l) => x(l.target.value), c(D, b(w, {
       get when() {
-        return E(() => d().trim() !== "")() && x().length === 0;
+        return L(() => d().trim() !== "")() && u().length === 0;
       },
       get children() {
-        var a = ze();
-        return s(a, () => e.t("filter.none")), a;
+        var l = He();
+        return c(l, () => e.t("filter.none")), l;
       }
-    }), null), s(L, () => x().map((a, u) => [E(() => E(() => {
-      var m;
-      return !!(u > 0 && ((m = e.dividerBefore) != null && m.call(e, a)));
-    })() ? Pe() : null), (() => {
-      var m = Be(), S = m.firstChild, z = S.nextSibling;
-      return S.addEventListener("change", (k) => i(a, k.target.checked)), s(z, () => n(a)), _(() => {
-        var k;
-        return p(m, "title", (k = e.optionTitle) == null ? void 0 : k.call(e, a));
-      }), _(() => S.checked = e.value().includes(a)), m;
-    })()]), null), _((a) => {
-      var u = e.class ? `oc-ms ${e.class}` : "oc-ms", m = t(), S = e.label, z = t() ? "oc-ms-panel" : "oc-ms-panel is-hidden", k = !t(), F = e.t("filter.searchPlaceholder"), N = e.t("filter.searchLabel", e.label);
-      return u !== a.e && P(c, a.e = u), m !== a.t && p($, "aria-expanded", a.t = m), S !== a.a && p($, "aria-label", a.a = S), z !== a.o && P(M, a.o = z), k !== a.i && p(M, "aria-hidden", a.i = k), F !== a.n && p(C, "placeholder", a.n = F), N !== a.s && p(C, "aria-label", a.s = N), a;
+    }), null), c(D, () => u().map((l, v) => [L(() => L(() => {
+      var f;
+      return !!(v > 0 && ((f = e.dividerBefore) != null && f.call(e, l)));
+    })() ? Ve() : null), (() => {
+      var f = Oe(), C = f.firstChild, M = C.nextSibling;
+      return C.addEventListener("change", (_) => a(l, _.target.checked)), c(M, () => n(l)), y(() => {
+        var _;
+        return p(f, "title", (_ = e.optionTitle) == null ? void 0 : _.call(e, l));
+      }), y(() => C.checked = e.value().includes(l)), f;
+    })()]), null), y((l) => {
+      var v = e.class ? `oc-ms ${e.class}` : "oc-ms", f = r(), C = e.label, M = r() ? "oc-ms-panel" : "oc-ms-panel is-hidden", _ = !r(), R = e.t("filter.searchPlaceholder"), F = e.t("filter.searchLabel", e.label);
+      return v !== l.e && I(s, l.e = v), f !== l.t && p(k, "aria-expanded", l.t = f), C !== l.a && p(k, "aria-label", l.a = C), M !== l.o && I(B, l.o = M), _ !== l.i && p(B, "aria-hidden", l.i = _), R !== l.n && p(S, "placeholder", l.n = R), F !== l.s && p(S, "aria-label", l.s = F), l;
     }, {
       e: void 0,
       t: void 0,
@@ -511,112 +584,112 @@ function rt(e) {
       i: void 0,
       n: void 0,
       s: void 0
-    }), _(() => C.value = d()), c;
+    }), y(() => S.value = d()), s;
   })();
 }
 j(["click", "keydown", "input"]);
-function B(e, r) {
-  return (e.locale.locale() ?? "").toLowerCase().startsWith("pt") ? r.pt : r.en;
+function A(e, t) {
+  return (e.locale.locale() ?? "").toLowerCase().startsWith("pt") ? t.pt : t.en;
 }
-function Ae(e, r) {
-  return A(() => ({
-    id: r.id,
-    title: B(e, r.title),
-    closable: r.closable ?? "compact",
-    fallback: r.fallback ?? !1
+function je(e, t) {
+  return T(() => ({
+    id: t.id,
+    title: A(e, t.title),
+    closable: t.closable ?? "compact",
+    fallback: t.fallback ?? !1
   }));
 }
-function nt(e, r) {
-  const n = Ae(e, {
-    id: r.id,
-    title: r.title,
-    closable: r.closable,
-    fallback: r.fallback
-  }), t = () => {
+function bt(e, t) {
+  const n = je(e, {
+    id: t.id,
+    title: t.title,
+    closable: t.closable,
+    fallback: t.fallback
+  }), r = () => {
     const o = e.sessions.current();
-    o && e.layout.open(`${e.id}:${r.id}`, o);
-  }, i = {
-    id: r.id,
+    o && e.layout.open(`${e.id}:${t.id}`, o);
+  }, a = {
+    id: t.id,
     region: "side",
     mobile: {
       get title() {
-        return B(e, r.title);
+        return A(e, t.title);
       },
-      order: r.mobileOrder ?? 50,
+      order: t.mobileOrder ?? 50,
       kind: "menu",
-      icon: r.icon
+      icon: t.icon
     },
     closed: () => ({}),
-    list: (o) => o.open.includes(r.id) ? [n()] : [],
-    render: (o) => v(w, {
+    list: (o) => o.open.includes(t.id) ? [n()] : [],
+    render: (o) => b(w, {
       get when() {
         return o.session.key;
       },
       keyed: !0,
-      children: (d) => r.view({
+      children: (d) => t.view({
         session: o.session
       })
     })
   };
-  return e.add(ee, () => i), e.add(te, () => ({
-    id: `open-${r.id}`,
+  return e.add(te, () => a), e.add(re, () => ({
+    id: `open-${t.id}`,
     get title() {
-      return B(e, r.command.title);
+      return A(e, t.command.title);
     },
     get description() {
-      return r.command.description ? B(e, r.command.description) : void 0;
+      return t.command.description ? A(e, t.command.description) : void 0;
     },
-    ...r.bind ? {
-      bind: r.bind
+    ...t.bind ? {
+      bind: t.bind
     } : {},
     group: "general",
-    run: t
-  })), e.add(re, () => ({
+    run: r
+  })), e.add(ne, () => ({
     menu: "session.panel",
-    id: r.id,
-    order: r.order,
+    id: t.id,
+    order: t.order,
     get title() {
-      return B(e, r.title);
+      return A(e, t.title);
     },
-    icon: r.icon,
-    run: t
+    icon: t.icon,
+    run: r
   })), {
     tab: n,
-    open: t
+    open: r
   };
 }
-function ot(e) {
+function mt(e) {
   if (e == null || !Number.isFinite(e)) return "";
-  const r = new Date(e), n = (t) => String(t).padStart(2, "0");
-  return `${r.getFullYear()}-${n(r.getMonth() + 1)}-${n(r.getDate())}`;
+  const t = new Date(e), n = (r) => String(r).padStart(2, "0");
+  return `${t.getFullYear()}-${n(t.getMonth() + 1)}-${n(t.getDate())}`;
 }
-const He = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
-function at(e) {
-  const r = He.exec(e.trim());
-  if (!r) return;
-  const n = Number(r[1]), t = Number(r[2]), i = Number(r[3]);
-  if (t < 1 || t > 12 || i < 1 || i > 31) return;
-  const o = new Date(n, t - 1, i, 12, 0, 0, 0);
-  if (!(o.getFullYear() !== n || o.getMonth() !== t - 1 || o.getDate() !== i))
-    return new Date(n, t - 1, i).getTime();
+const Ue = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
+function gt(e) {
+  const t = Ue.exec(e.trim());
+  if (!t) return;
+  const n = Number(t[1]), r = Number(t[2]), a = Number(t[3]);
+  if (r < 1 || r > 12 || a < 1 || a > 31) return;
+  const o = new Date(n, r - 1, a, 12, 0, 0, 0);
+  if (!(o.getFullYear() !== n || o.getMonth() !== r - 1 || o.getDate() !== a))
+    return new Date(n, r - 1, a).getTime();
 }
-const Fe = ".os-date{-webkit-appearance:none;-moz-appearance:none;appearance:none;box-sizing:border-box;width:100%;height:28px;padding:0 8px;font:inherit;font-size:12.5px;color:var(--v2-text-text-base);background:var(--v2-background-bg-layer-01);border:1px solid var(--v2-border-border-muted);border-radius:6px;color-scheme:light dark}.os-date.is-large{height:32px;font-size:13px;border-radius:7px}.os-date:hover:not(:disabled){border-color:var(--v2-border-border-strong)}.os-date:focus-visible{outline:2px solid var(--v2-border-border-focus);outline-offset:1px}.os-date:disabled{opacity:.55;cursor:not-allowed}.os-date[aria-invalid=true]{border-color:var(--v2-state-border-danger)}.os-date::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}.os-date:disabled::-webkit-calendar-picker-indicator{cursor:not-allowed}";
-var Ne = /* @__PURE__ */ b("<input type=date>");
-function lt(e) {
-  let r;
-  Z(() => {
-    e.autofocus && (r == null || r.focus());
+const Ke = ".os-date{-webkit-appearance:none;-moz-appearance:none;appearance:none;box-sizing:border-box;width:100%;height:28px;padding:0 8px;font:inherit;font-size:12.5px;color:var(--v2-text-text-base);background:var(--v2-background-bg-layer-01);border:1px solid var(--v2-border-border-muted);border-radius:6px;color-scheme:light dark}.os-date.is-large{height:32px;font-size:13px;border-radius:7px}.os-date:hover:not(:disabled){border-color:var(--v2-border-border-strong)}.os-date:focus-visible{outline:2px solid var(--v2-border-border-focus);outline-offset:1px}.os-date:disabled{opacity:.55;cursor:not-allowed}.os-date[aria-invalid=true]{border-color:var(--v2-state-border-danger)}.os-date::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}.os-date:disabled::-webkit-calendar-picker-indicator{cursor:not-allowed}";
+var qe = /* @__PURE__ */ m("<input type=date>");
+function ft(e) {
+  let t;
+  ee(() => {
+    e.autofocus && (t == null || t.focus());
   });
   const n = () => `os-date${e.size === "large" ? " is-large" : ""}${e.class ? ` ${e.class}` : ""}`;
   return (() => {
-    var t = Ne();
-    t.$$keydown = (o) => {
+    var r = qe();
+    r.$$keydown = (o) => {
       o.key === "Enter" && e.onSubmit && (o.preventDefault(), e.onSubmit(o.currentTarget.value));
-    }, t.$$input = (o) => e.onInput(o.currentTarget.value);
-    var i = r;
-    return typeof i == "function" ? Q(i, t) : r = t, _((o) => {
-      var d = n(), g = e.min, x = e.max, c = e.disabled, f = e.label, h = e.invalid ? "true" : void 0;
-      return d !== o.e && P(t, o.e = d), g !== o.t && p(t, "min", o.t = g), x !== o.a && p(t, "max", o.a = x), c !== o.o && (t.disabled = o.o = c), f !== o.i && p(t, "aria-label", o.i = f), h !== o.n && p(t, "aria-invalid", o.n = h), o;
+    }, r.$$input = (o) => e.onInput(o.currentTarget.value);
+    var a = t;
+    return typeof a == "function" ? Q(a, r) : t = r, y((o) => {
+      var d = n(), x = e.min, u = e.max, s = e.disabled, g = e.label, h = e.invalid ? "true" : void 0;
+      return d !== o.e && I(r, o.e = d), x !== o.t && p(r, "min", o.t = x), u !== o.a && p(r, "max", o.a = u), s !== o.o && (r.disabled = o.o = s), g !== o.i && p(r, "aria-label", o.i = g), h !== o.n && p(r, "aria-invalid", o.n = h), o;
     }, {
       e: void 0,
       t: void 0,
@@ -624,37 +697,43 @@ function lt(e) {
       o: void 0,
       i: void 0,
       n: void 0
-    }), _(() => t.value = e.value), t;
+    }), y(() => r.value = e.value), r;
   })();
 }
-const Re = Fe;
+const We = Ke;
 j(["input", "keydown"]);
-const Oe = ".os-list{display:flex;flex-direction:column;gap:10px}", Ve = Oe, it = `${ve}${Ve}${pe}${$e}${Re}`;
+const Ye = ".os-list{display:flex;flex-direction:column;gap:10px}", Ge = Ye, xt = `${be}${Ge}${we}${ke}${We}${Le}`;
 export {
-  $e as CHIP_CSS,
-  Re as DATE_INPUT_CSS,
-  lt as DateInput,
-  Ye as EmptyState,
-  Qe as EndMarker,
-  Ge as ErrorBanner,
-  Je as LoadingRow,
-  rt as MultiSelect,
-  ve as SCROLL_CSS,
-  it as SHARED_CSS,
-  pe as STATES_CSS,
-  We as ScrollNav,
-  Xe as StatusChip,
-  Ze as createI18n,
-  Ae as createPanelTab,
-  qe as createScrollNav,
-  tt as formatDate,
-  ot as formatDateValue,
-  et as formatNumber,
-  Ce as interpolate,
-  _e as intlTag,
-  B as panelText,
-  at as parseDateValue,
-  nt as registerSidePanel,
-  ae as scrollStep,
-  ke as supportedLocale
+  ke as CHIP_CSS,
+  We as DATE_INPUT_CSS,
+  ft as DateInput,
+  tt as EmptyState,
+  at as EndMarker,
+  nt as ErrorBanner,
+  ot as LoadingRow,
+  vt as MultiSelect,
+  be as SCROLL_CSS,
+  Le as SERVER_SELECT_CSS,
+  xt as SHARED_CSS,
+  we as STATES_CSS,
+  et as ScrollNav,
+  st as ServerSelect,
+  lt as StatusChip,
+  ct as createI18n,
+  je as createPanelTab,
+  Ze as createScrollNav,
+  ut as formatDate,
+  mt as formatDateValue,
+  dt as formatNumber,
+  _e as hostOf,
+  Me as interpolate,
+  De as intlTag,
+  A as panelText,
+  gt as parseDateValue,
+  bt as registerSidePanel,
+  Se as resolveSelection,
+  rt as rpcErrorMessage,
+  le as scrollStep,
+  ze as supportedLocale,
+  it as useServerSelection
 };
