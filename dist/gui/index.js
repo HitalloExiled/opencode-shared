@@ -1,4 +1,4 @@
-import { createComponent as v, insert as u, memo as L, template as g, effect as $, className as P, setAttribute as p, delegateEvents as U, addEventListener as X, use as Z } from "solid-js/web";
+import { createComponent as v, insert as u, memo as L, template as b, effect as $, className as P, setAttribute as p, delegateEvents as U, addEventListener as X, use as Z } from "solid-js/web";
 import { Show as w, createSignal as M, createEffect as O, onCleanup as K, createMemo as k, For as ee, onMount as te } from "solid-js";
 import { usePlugin as z, Panel as re, Command as ne, MenuItem as oe } from "@opencode/plugin/gui";
 const ae = 48, le = 48;
@@ -6,7 +6,7 @@ function ie(e) {
   return Math.max(ae, e - le);
 }
 const se = ".os-scroll{scrollbar-width:thin;scrollbar-color:var(--v2-border-border-strong) transparent;scroll-behavior:smooth}.os-scroll::-webkit-scrollbar{width:10px}.os-scroll::-webkit-scrollbar-thumb{background:var(--v2-border-border-strong);border-radius:8px;border:3px solid transparent;background-clip:padding-box}.os-scroll:focus-visible{outline:2px solid var(--v2-border-border-focus);outline-offset:-2px}.os-scroll-btn{position:absolute;left:50%;transform:translate(-50%);z-index:10;display:flex}.os-scroll-btn.is-top{top:8px}.os-scroll-btn.is-bottom{bottom:8px}.os-scroll-btn [data-component=icon-button-v2]{box-shadow:var(--v2-elevation-raised)}.os-scroll-sentinel{height:1px;flex:0 0 auto}";
-var ce = /* @__PURE__ */ g('<div class="os-scroll-btn is-top">'), de = /* @__PURE__ */ g('<div class="os-scroll-btn is-bottom">');
+var ce = /* @__PURE__ */ b('<div class="os-scroll-btn is-top">'), de = /* @__PURE__ */ b('<div class="os-scroll-btn is-bottom">');
 const ue = 24, ve = 200, me = "input, textarea, select, [contenteditable='true'], [contenteditable=''], [role='textbox']";
 function nt(e) {
   const t = e.edge ?? ue, n = e.margin ?? ve;
@@ -28,7 +28,7 @@ function nt(e) {
       const i = r.getBoundingClientRect();
       a.getBoundingClientRect().top <= i.bottom + n && e.loadMore();
     }));
-  }, b = (i) => r == null ? void 0 : r.scrollTo({
+  }, g = (i) => r == null ? void 0 : r.scrollTo({
     top: i,
     behavior: "smooth"
   }), h = () => r == null ? void 0 : r.focus({
@@ -39,24 +39,24 @@ function nt(e) {
     const y = i.style.scrollBehavior;
     i.style.scrollBehavior = "auto", i.scrollTop = 0, i.style.scrollBehavior = y;
   }, D = () => {
-    b(0), h();
+    g(0), h();
   }, S = () => {
-    r && (b(r.scrollHeight), E() && e.loadMore(), h());
+    r && (g(r.scrollHeight), E() && e.loadMore(), h());
   }, R = (i) => i instanceof HTMLElement && i.closest(me) !== null, V = (i) => {
     if (i.defaultPrevented || i.altKey || i.ctrlKey || i.metaKey || R(i.target) || !r || r.scrollHeight <= r.clientHeight) return;
     const y = ie(r.clientHeight);
     switch (i.key) {
       case "Home":
-        i.preventDefault(), b(0);
+        i.preventDefault(), g(0);
         break;
       case "End":
-        i.preventDefault(), b(r.scrollHeight), E() && e.loadMore();
+        i.preventDefault(), g(r.scrollHeight), E() && e.loadMore();
         break;
       case "PageUp":
-        i.preventDefault(), b(Math.max(0, r.scrollTop - y));
+        i.preventDefault(), g(Math.max(0, r.scrollTop - y));
         break;
       case "PageDown":
-        i.preventDefault(), b(Math.min(r.scrollHeight, r.scrollTop + y));
+        i.preventDefault(), g(Math.min(r.scrollHeight, r.scrollTop + y));
         break;
       default:
         return;
@@ -155,8 +155,8 @@ function ot(e) {
     }
   })];
 }
-const be = se, ge = ".os-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 10px;color:var(--v2-text-text-muted)}.os-empty-icon{color:var(--v2-text-text-faint)}.os-empty-title{font-weight:600;color:var(--v2-text-text-base)}.os-empty-hint{font-size:11.5px;line-height:1.45}.os-error{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 10px;border-radius:6px;color:var(--v2-state-fg-danger);background:var(--v2-state-bg-danger);border:1px solid var(--v2-state-border-danger);white-space:pre-wrap}.os-error-text{font-size:12px;line-height:1.45;overflow-wrap:anywhere}.os-loading{display:flex;align-items:center;gap:8px;padding:8px 2px;color:var(--v2-text-text-muted)}.os-end{color:var(--v2-text-text-faint);font-size:10px;text-align:center;padding:4px 0 8px}";
-var fe = /* @__PURE__ */ g("<div class=os-empty><div class=os-empty-title>"), he = /* @__PURE__ */ g("<div class=os-empty-hint>"), xe = /* @__PURE__ */ g("<div class=os-error role=alert><span class=os-error-text>"), pe = /* @__PURE__ */ g("<div><span>"), we = /* @__PURE__ */ g("<div class=os-end>");
+const ge = se, be = ".os-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 10px;color:var(--v2-text-text-muted)}.os-empty-icon{color:var(--v2-text-text-faint)}.os-empty-title{font-weight:600;color:var(--v2-text-text-base)}.os-empty-hint{font-size:11.5px;line-height:1.45}.os-error{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 10px;border-radius:6px;color:var(--v2-state-fg-danger);background:var(--v2-state-bg-danger);border:1px solid var(--v2-state-border-danger);white-space:pre-wrap}.os-error-text{font-size:12px;line-height:1.45;overflow-wrap:anywhere}.os-loading{display:flex;align-items:center;gap:8px;padding:8px 2px;color:var(--v2-text-text-muted)}.os-end{color:var(--v2-text-text-faint);font-size:10px;text-align:center;padding:4px 0 8px}";
+var fe = /* @__PURE__ */ b("<div class=os-empty><div class=os-empty-title>"), he = /* @__PURE__ */ b("<div class=os-empty-hint>"), xe = /* @__PURE__ */ b("<div class=os-error role=alert><span class=os-error-text>"), pe = /* @__PURE__ */ b("<div><span>"), we = /* @__PURE__ */ b("<div class=os-end>");
 function at(e) {
   const t = z();
   return (() => {
@@ -184,6 +184,17 @@ function at(e) {
   })();
 }
 function lt(e) {
+  if (e instanceof Error) return e.message || String(e);
+  if (typeof e == "string") return e;
+  if (e && typeof e == "object") {
+    const t = e;
+    if (typeof t.message == "string" && t.message) return t.message;
+    if (typeof t.type == "string" && t.type) return t.type;
+    if (typeof t._tag == "string" && t._tag) return t._tag;
+  }
+  return String(e);
+}
+function it(e) {
   const t = z();
   return (() => {
     var n = xe(), r = n.firstChild;
@@ -207,7 +218,7 @@ function lt(e) {
     }), null), n;
   })();
 }
-function it(e) {
+function st(e) {
   const t = z();
   return (() => {
     var n = pe(), r = n.firstChild;
@@ -216,14 +227,14 @@ function it(e) {
     }), r), u(r, () => e.label), $(() => P(n, e.class ? `os-loading ${e.class}` : "os-loading")), n;
   })();
 }
-function st(e) {
+function ct(e) {
   return (() => {
     var t = we();
     return u(t, () => e.label), t;
   })();
 }
-const $e = ge, ye = ".os-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:600;line-height:1.6;white-space:nowrap;background:var(--v2-overlay-simple-overlay-pressed);color:var(--v2-text-text-muted);border:1px solid transparent}.os-chip.is-info{background:var(--v2-state-bg-info);color:var(--v2-state-fg-info);border-color:var(--v2-state-border-info)}.os-chip.is-success{background:var(--v2-state-bg-success);color:var(--v2-state-fg-success);border-color:var(--v2-state-border-success)}.os-chip.is-warning{background:var(--v2-state-bg-warning);color:var(--v2-state-fg-warning);border-color:var(--v2-state-border-warning)}.os-chip.is-danger{background:var(--v2-state-bg-danger);color:var(--v2-state-fg-danger);border-color:var(--v2-state-border-danger)}";
-var _e = /* @__PURE__ */ g("<span>");
+const $e = be, ye = ".os-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:600;line-height:1.6;white-space:nowrap;background:var(--v2-overlay-simple-overlay-pressed);color:var(--v2-text-text-muted);border:1px solid transparent}.os-chip.is-info{background:var(--v2-state-bg-info);color:var(--v2-state-fg-info);border-color:var(--v2-state-border-info)}.os-chip.is-success{background:var(--v2-state-bg-success);color:var(--v2-state-fg-success);border-color:var(--v2-state-border-success)}.os-chip.is-warning{background:var(--v2-state-bg-warning);color:var(--v2-state-fg-warning);border-color:var(--v2-state-border-warning)}.os-chip.is-danger{background:var(--v2-state-bg-danger);color:var(--v2-state-fg-danger);border-color:var(--v2-state-border-danger)}";
+var _e = /* @__PURE__ */ b("<span>");
 function Se(e) {
   const t = () => {
     const n = e.tone ?? "neutral";
@@ -274,7 +285,7 @@ function Le(e, t) {
       dbPath: t == null ? void 0 : t.dbPath
     };
 }
-function ct(e) {
+function dt(e) {
   const t = () => e.identity, n = () => {
     const o = t();
     return o ? Ce(o, e.fallback) : "";
@@ -307,7 +318,7 @@ function ct(e) {
     }
   });
 }
-function dt(e, t) {
+function ut(e, t) {
   const [n, r] = M(void 0), [a, o] = M("");
   return O(() => {
     const s = e(), m = s == null ? void 0 : s.id;
@@ -336,9 +347,9 @@ function dt(e, t) {
   });
 }
 const ze = ".os-server-select{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding:2px 8px;border-radius:6px;border:1px solid var(--v2-border-border-muted);background:var(--v2-background-bg-layer-01);color:var(--v2-text-text-base);font-size:11px;font-weight:500;line-height:1.5;cursor:pointer;white-space:nowrap}.os-server-select:hover{border-color:var(--v2-border-border-strong)}.os-server-select:focus-visible{outline:none;border-color:var(--v2-border-border-focus)}";
-var Ie = /* @__PURE__ */ g("<select>"), De = /* @__PURE__ */ g("<option>");
+var Ie = /* @__PURE__ */ b("<select>"), De = /* @__PURE__ */ b("<option>");
 const Me = ze;
-function ut(e) {
+function vt(e) {
   const t = z(), n = k(() => t.servers.list().map((d) => t.servers.get(d)).filter((d) => d !== void 0)), [r, a] = t.storage.memory(`server-selection.${e}`, {
     initial: {
       serverID: null
@@ -361,7 +372,7 @@ function ut(e) {
     }
   };
 }
-function vt(e) {
+function mt(e) {
   const t = (n) => n.name ?? q(n.url) ?? e.fallback ?? n.id;
   return (() => {
     var n = Ie();
@@ -395,7 +406,7 @@ function Be(e) {
 function Fe(e, t) {
   return e.replace(/\{(\d+)\}/g, (n, r) => String(t[Number(r)] ?? ""));
 }
-function mt(e, t) {
+function gt(e, t) {
   const n = { "en-us": e, "pt-br": t }, r = () => {
     const s = z();
     return k(() => Pe(s.locale.locale()));
@@ -414,10 +425,10 @@ function mt(e, t) {
 function bt(e, t, n) {
   return new Intl.NumberFormat(t, n).format(e);
 }
-function gt(e, t, n) {
+function ft(e, t, n) {
   return new Intl.DateTimeFormat(t, n).format(e);
 }
-var Ae = /* @__PURE__ */ g('<span class="oc-ms-btn-label is-placeholder">'), He = /* @__PURE__ */ g("<span class=oc-ms-tags>"), Re = /* @__PURE__ */ g("<span class=oc-ms-caret aria-hidden=true>"), Ve = /* @__PURE__ */ g("<span class=oc-ms-x role=button tabindex=0><span class=oc-ms-clear aria-hidden=true>×"), Ne = /* @__PURE__ */ g("<div class=oc-ms-empty>"), Oe = /* @__PURE__ */ g(`<div><style>
+var Ae = /* @__PURE__ */ b('<span class="oc-ms-btn-label is-placeholder">'), He = /* @__PURE__ */ b("<span class=oc-ms-tags>"), Re = /* @__PURE__ */ b("<span class=oc-ms-caret aria-hidden=true>"), Ve = /* @__PURE__ */ b("<span class=oc-ms-x role=button tabindex=0><span class=oc-ms-clear aria-hidden=true>×"), Ne = /* @__PURE__ */ b("<div class=oc-ms-empty>"), Oe = /* @__PURE__ */ b(`<div><style>
 .oc-ms { position: relative; }
 .oc-ms .oc-ms-row { display: flex; gap: 4px; align-items: stretch; }
 .oc-ms .oc-ms-btn {
@@ -551,9 +562,9 @@ var Ae = /* @__PURE__ */ g('<span class="oc-ms-btn-label is-placeholder">'), He 
 }
 .oc-ms .oc-ms-option span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .oc-ms .oc-ms-divider { height: 1px; margin: 4px 2px; background: var(--v2-border-border-muted); }
-</style><div class=oc-ms-row><button class=oc-ms-btn type=button><div class=oc-ms-btn-content></div></button></div><div><div class=oc-ms-head><span></span></div><div class=oc-ms-search><input type=text class=oc-ms-search-input></div><div class=oc-ms-list>`), je = /* @__PURE__ */ g("<span class=oc-ms-tag>"), Ue = /* @__PURE__ */ g('<span class="oc-ms-tag oc-ms-tag-more">+'), Ke = /* @__PURE__ */ g("<label class=oc-ms-option><input type=checkbox><span>"), qe = /* @__PURE__ */ g("<div class=oc-ms-divider>");
+</style><div class=oc-ms-row><button class=oc-ms-btn type=button><div class=oc-ms-btn-content></div></button></div><div><div class=oc-ms-head><span></span></div><div class=oc-ms-search><input type=text class=oc-ms-search-input></div><div class=oc-ms-list>`), je = /* @__PURE__ */ b("<span class=oc-ms-tag>"), Ue = /* @__PURE__ */ b('<span class="oc-ms-tag oc-ms-tag-more">+'), Ke = /* @__PURE__ */ b("<label class=oc-ms-option><input type=checkbox><span>"), qe = /* @__PURE__ */ b("<div class=oc-ms-divider>");
 const j = (e, t) => e.toLowerCase().includes(t.toLowerCase());
-function ft(e) {
+function ht(e) {
   const t = z(), n = (c) => {
     var f;
     return ((f = e.display) == null ? void 0 : f.call(e, c)) ?? c;
@@ -584,12 +595,12 @@ function ft(e) {
       },
       get children() {
         var l = He();
-        return u(l, () => e.value().slice(0, 2).map((b) => (() => {
+        return u(l, () => e.value().slice(0, 2).map((g) => (() => {
           var h = je();
-          return u(h, () => n(b)), h;
+          return u(h, () => n(g)), h;
         })()), null), u(l, (() => {
-          var b = L(() => e.value().length > 2);
-          return () => b() && (() => {
+          var g = L(() => e.value().length > 2);
+          return () => g() && (() => {
             var h = Ue();
             return h.firstChild, u(h, () => e.value().length - 2, null), h;
           })();
@@ -608,10 +619,10 @@ function ft(e) {
       },
       get children() {
         var l = Ve();
-        return l.$$keydown = (b) => {
-          (b.key === "Enter" || b.key === " ") && (b.preventDefault(), b.stopPropagation(), o());
-        }, l.$$click = (b) => {
-          b.stopPropagation(), o();
+        return l.$$keydown = (g) => {
+          (g.key === "Enter" || g.key === " ") && (g.preventDefault(), g.stopPropagation(), o());
+        }, l.$$click = (g) => {
+          g.stopPropagation(), o();
         }, $(() => p(l, "aria-label", e.t("filter.clearLabel", e.label))), l;
       }
     }), null), u(N, () => e.label), u(F, v(w, {
@@ -636,9 +647,9 @@ function ft(e) {
         var l = Ne();
         return u(l, () => e.t("filter.none")), l;
       }
-    }), null), u(I, () => d().map((l, b) => [L(() => L(() => {
+    }), null), u(I, () => d().map((l, g) => [L(() => L(() => {
       var h;
-      return !!(b > 0 && ((h = e.dividerBefore) != null && h.call(e, l)));
+      return !!(g > 0 && ((h = e.dividerBefore) != null && h.call(e, l)));
     })() ? qe() : null), (() => {
       var h = Ke(), T = h.firstChild, D = T.nextSibling;
       return T.addEventListener("change", (S) => a(l, S.target.checked)), u(D, () => n(l)), $(() => {
@@ -646,8 +657,8 @@ function ft(e) {
         return p(h, "title", (S = e.optionTitle) == null ? void 0 : S.call(e, l));
       }), $(() => T.checked = e.value().includes(l)), h;
     })()]), null), $((l) => {
-      var b = e.class ? `oc-ms ${e.class}` : "oc-ms", h = r(), T = e.label, D = r() ? "oc-ms-panel" : "oc-ms-panel is-hidden", S = !r(), R = e.t("filter.searchPlaceholder"), V = e.t("filter.searchLabel", e.label);
-      return b !== l.e && P(c, l.e = b), h !== l.t && p(_, "aria-expanded", l.t = h), T !== l.a && p(_, "aria-label", l.a = T), D !== l.o && P(B, l.o = D), S !== l.i && p(B, "aria-hidden", l.i = S), R !== l.n && p(C, "placeholder", l.n = R), V !== l.s && p(C, "aria-label", l.s = V), l;
+      var g = e.class ? `oc-ms ${e.class}` : "oc-ms", h = r(), T = e.label, D = r() ? "oc-ms-panel" : "oc-ms-panel is-hidden", S = !r(), R = e.t("filter.searchPlaceholder"), V = e.t("filter.searchLabel", e.label);
+      return g !== l.e && P(c, l.e = g), h !== l.t && p(_, "aria-expanded", l.t = h), T !== l.a && p(_, "aria-label", l.a = T), D !== l.o && P(B, l.o = D), S !== l.i && p(B, "aria-hidden", l.i = S), R !== l.n && p(C, "placeholder", l.n = R), V !== l.s && p(C, "aria-label", l.s = V), l;
     }, {
       e: void 0,
       t: void 0,
@@ -671,7 +682,7 @@ function We(e, t) {
     fallback: t.fallback ?? !1
   }));
 }
-function ht(e, t) {
+function xt(e, t) {
   const n = We(e, {
     id: t.id,
     title: t.title,
@@ -730,13 +741,13 @@ function ht(e, t) {
     open: r
   };
 }
-function xt(e) {
+function pt(e) {
   if (e == null || !Number.isFinite(e)) return "";
   const t = new Date(e), n = (r) => String(r).padStart(2, "0");
   return `${t.getFullYear()}-${n(t.getMonth() + 1)}-${n(t.getDate())}`;
 }
 const Ye = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
-function pt(e) {
+function wt(e) {
   const t = Ye.exec(e.trim());
   if (!t) return;
   const n = Number(t[1]), r = Number(t[2]), a = Number(t[3]);
@@ -746,8 +757,8 @@ function pt(e) {
     return new Date(n, r - 1, a).getTime();
 }
 const Ge = ".os-date{-webkit-appearance:none;-moz-appearance:none;appearance:none;box-sizing:border-box;width:100%;height:28px;padding:0 8px;font:inherit;font-size:12.5px;color:var(--v2-text-text-base);background:var(--v2-background-bg-layer-01);border:1px solid var(--v2-border-border-muted);border-radius:6px;color-scheme:light dark}.os-date.is-large{height:32px;font-size:13px;border-radius:7px}.os-date:hover:not(:disabled){border-color:var(--v2-border-border-strong)}.os-date:focus-visible{outline:2px solid var(--v2-border-border-focus);outline-offset:1px}.os-date:disabled{opacity:.55;cursor:not-allowed}.os-date[aria-invalid=true]{border-color:var(--v2-state-border-danger)}.os-date::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}.os-date:disabled::-webkit-calendar-picker-indicator{cursor:not-allowed}";
-var Je = /* @__PURE__ */ g("<input type=date>");
-function wt(e) {
+var Je = /* @__PURE__ */ b("<input type=date>");
+function $t(e) {
   let t;
   te(() => {
     e.autofocus && (t == null || t.focus());
@@ -774,42 +785,43 @@ function wt(e) {
 }
 const Qe = Ge;
 U(["input", "keydown"]);
-const Xe = ".os-list{display:flex;flex-direction:column;gap:10px}", Ze = Xe, $t = `${be}${Ze}${$e}${ke}${Qe}${Me}`;
+const Xe = ".os-list{display:flex;flex-direction:column;gap:10px}", Ze = Xe, yt = `${ge}${Ze}${$e}${ke}${Qe}${Me}`;
 export {
   ke as CHIP_CSS,
   Qe as DATE_INPUT_CSS,
-  wt as DateInput,
+  $t as DateInput,
   at as EmptyState,
-  st as EndMarker,
-  lt as ErrorBanner,
-  it as LoadingRow,
-  ft as MultiSelect,
-  be as SCROLL_CSS,
+  ct as EndMarker,
+  it as ErrorBanner,
+  st as LoadingRow,
+  ht as MultiSelect,
+  ge as SCROLL_CSS,
   Me as SERVER_SELECT_CSS,
-  $t as SHARED_CSS,
+  yt as SHARED_CSS,
   $e as STATES_CSS,
   ot as ScrollNav,
-  ct as ServerChip,
-  vt as ServerSelect,
+  dt as ServerChip,
+  mt as ServerSelect,
   Se as StatusChip,
-  mt as createI18n,
+  gt as createI18n,
   We as createPanelTab,
   nt as createScrollNav,
-  gt as formatDate,
-  xt as formatDateValue,
+  ft as formatDate,
+  pt as formatDateValue,
   bt as formatNumber,
   q as hostOf,
   Fe as interpolate,
   Be as intlTag,
   Le as mergeIdentity,
   A as panelText,
-  pt as parseDateValue,
-  ht as registerSidePanel,
+  wt as parseDateValue,
+  xt as registerSidePanel,
   Ee as resolveSelection,
+  lt as rpcErrorMessage,
   ie as scrollStep,
   Te as serverDump,
   Ce as serverLabel,
   Pe as supportedLocale,
-  dt as useServerIdentity,
-  ut as useServerSelection
+  ut as useServerIdentity,
+  vt as useServerSelection
 };

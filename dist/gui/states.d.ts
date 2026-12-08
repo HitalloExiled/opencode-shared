@@ -10,6 +10,13 @@ export type EmptyStateProps = {
     icon?: IconName;
 };
 export declare function EmptyState(props: EmptyStateProps): import("solid-js").JSX.Element;
+/**
+ * RPC failures arrive as plain decoded objects (`{ _tag, type, message }`)
+ * instead of `Error` instances, so `String(e)` renders "[object Object]" in a
+ * banner. Pull the most human-readable field instead; callers keep their own
+ * i18n fallback for the degenerate shape.
+ */
+export declare function rpcErrorMessage(error: unknown): string;
 export type ErrorBannerProps = {
     message: string;
     retryLabel?: string;
