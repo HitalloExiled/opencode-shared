@@ -4,19 +4,24 @@
  * (overlays) use it to pick among the servers the app lists. The selection
  * persists per screen key and falls back to the current session's server,
  * then the builtin server, so the screen always has a single origin.
+ *
+ * Persistence is window-local (`ctx.storage.memory`, no schema): it survives
+ * plugin reloads but not an app restart, and after a restart the selection
+ * falls back to the session server. It also keeps `effect` out of the GUI
+ * bundle — its Scheduler references Node globals (`setImmediate`) that crash
+ * a browser bundle (see plugins/plans/test/gui-node-globals.test.ts).
  */
 
 import { createMemo, For } from "solid-js";
 import type { Accessor } from "solid-js";
 import { usePlugin } from "@opencode/plugin/gui";
 import type { ServerRef } from "@opencode/plugin/gui";
-import { Schema } from "effect";
 import { hostOf, resolveSelection } from "./server-identity";
 import selectCss from "./server-select.scss?inline";
 
 export const SERVER_SELECT_CSS = selectCss;
 
-const SelectionSchema = Schema.Struct({ serverID: Schema.NullOr(Schema.String) });
+type SelectionValue = { serverID: string | null };
 
 export type ServerSelection = {
   /** The servers the app lists, with live refs. */
@@ -37,13 +42,12 @@ export function useServerSelection(screenKey: string): ServerSelection {
       .map((id) => ctx.servers.get(id))
       .filter((server): server is ServerRef => server !== undefined),
   );
-  const store = ctx.storage.store(`server-selection.${screenKey}`, {
-    schema: SelectionSchema,
+  const [store, mutate] = ctx.storage.memory<SelectionValue>(`server-selection.${screenKey}`, {
     initial: { serverID: null },
   });
   const selectedID = createMemo(() =>
     resolveSelection(
-      store.value?.serverID ?? undefined,
+      store.serverID ?? undefined,
       ctx.sessions.current()?.server?.id,
       servers().map((server) => server.id),
       servers().find((server) => server.builtin)?.id,
@@ -54,7 +58,9 @@ export function useServerSelection(screenKey: string): ServerSelection {
     return id === undefined ? undefined : servers().find((item) => item.id === id);
   });
   const select = (id: string): void => {
-    store.set({ serverID: id });
+    mutate((draft) => {
+      draft.serverID = id;
+    });
   };
   return { servers, server, selectedID, select };
 }

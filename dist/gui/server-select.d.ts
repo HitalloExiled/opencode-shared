@@ -4,6 +4,12 @@
  * (overlays) use it to pick among the servers the app lists. The selection
  * persists per screen key and falls back to the current session's server,
  * then the builtin server, so the screen always has a single origin.
+ *
+ * Persistence is window-local (`ctx.storage.memory`, no schema): it survives
+ * plugin reloads but not an app restart, and after a restart the selection
+ * falls back to the session server. It also keeps `effect` out of the GUI
+ * bundle — its Scheduler references Node globals (`setImmediate`) that crash
+ * a browser bundle (see plugins/plans/test/gui-node-globals.test.ts).
  */
 import type { Accessor } from "solid-js";
 import type { ServerRef } from "@opencode/plugin/gui";
