@@ -9,7 +9,6 @@ export * from "./scroll";
 export * from "./states";
 export * from "./chip";
 export * from "./server-identity";
-export * from "./server-chip";
 export * from "./server-select";
 export * from "./i18n";
 export * from "./multi-select";
