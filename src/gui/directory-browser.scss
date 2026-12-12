@@ -1,5 +1,6 @@
-/* Server-aware directory browser: dialog-ready surface with breadcrumbs,
-   folder list and recent project quick picks. */
+/* Server-aware directory browser: dialog-ready surface shaped like the app's
+   "Open project" dialog — head with server chip, search, recent chips,
+   bordered breadcrumb bar, folder tree and right-aligned actions. */
 
 .os-directory-browser {
   box-sizing: border-box;
@@ -17,6 +18,13 @@
   pointer-events: auto;
 }
 
+/* Head: title + server identity + close. */
+.os-directory-browser-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .os-directory-browser-title {
   margin: 0;
   font-size: 13px;
@@ -24,25 +32,64 @@
   color: var(--v2-text-text-base);
 }
 
-/* Recent project quick picks. */
-.os-directory-browser-recent {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.os-directory-browser-server {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--v2-border-border-muted);
+  border-radius: 999px;
+  background: var(--v2-background-bg-layer-01);
+  color: var(--v2-text-text-muted);
+  font-size: 11px;
 }
 
-.os-directory-browser-recent-item {
+.os-directory-browser-head > :last-child {
+  margin-left: auto;
+}
+
+.os-directory-browser-hint {
+  margin: 0;
+  font-size: 11px;
+  color: var(--v2-text-text-muted);
+}
+
+/* Search field with the magnifying glass. */
+.os-directory-browser-search {
+  position: relative;
+}
+
+.os-directory-browser-search-icon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--v2-text-text-muted);
+  pointer-events: none;
+}
+
+.os-directory-browser-search input {
+  padding-left: 28px;
+}
+
+/* Recent project chips + "more projects" toggle. */
+.os-directory-browser-chips {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  width: 100%;
-  padding: 6px 8px;
-  border: none;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.os-directory-browser-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--v2-border-border-muted);
   border-radius: 6px;
-  background: transparent;
+  background: var(--v2-background-bg-layer-01);
   color: var(--v2-text-text-base);
-  font-size: 12px;
-  text-align: left;
+  font-size: 11px;
+  font-weight: 500;
   cursor: pointer;
 
   &:hover {
@@ -53,39 +100,46 @@
     outline: 2px solid var(--v2-border-border-focus);
     outline-offset: -2px;
   }
+
+  &.is-current {
+    border-color: var(--v2-border-border-focus);
+  }
 }
 
-.os-directory-browser-recent-name {
-  flex: 0 1 auto;
-  min-width: 0;
+.os-directory-browser-chip-name {
+  max-width: 160px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 500;
 }
 
-.os-directory-browser-recent-path {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--v2-text-text-muted);
-  font-size: 11px;
-  direction: rtl;
-  text-align: left;
+/* Expanded "more projects" section (the host's project list). */
+.os-directory-browser-more {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--v2-border-border-muted);
+  border-radius: 6px;
+  background: var(--v2-background-bg-layer-01);
 }
 
-/* Breadcrumb trail of the open directory. */
+/* Breadcrumb bar. */
 .os-directory-browser-crumbs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--v2-border-border-muted);
+  border-radius: 6px;
+  background: var(--v2-background-bg-layer-01);
 }
 
 .os-directory-browser-crumb {
-  padding: 2px 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
   border: none;
   border-radius: 6px;
   background: transparent;
@@ -115,12 +169,12 @@
   user-select: none;
 }
 
-/* Folder list. */
+/* Folder tree / search results. */
 .os-directory-browser-list {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-height: 120px;
+  min-height: 160px;
   max-height: 320px;
   overflow-y: auto;
   padding: 4px;
@@ -129,12 +183,24 @@
   background: var(--v2-background-bg-layer-01);
 }
 
-.os-directory-browser-folder {
+.os-directory-browser-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* The chevron turns when the node is expanded. */
+.os-directory-browser-tree-row .is-open {
+  transform: rotate(90deg);
+}
+
+.os-directory-browser-row {
   display: flex;
   align-items: center;
   gap: 6px;
-  width: 100%;
-  padding: 6px 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5px 8px;
   border: none;
   border-radius: 6px;
   background: transparent;
@@ -153,7 +219,7 @@
   }
 }
 
-.os-directory-browser-folder-name {
+.os-directory-browser-row-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -170,4 +236,17 @@
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+
+/* Visually hidden live region (screen readers announce it). */
+.os-directory-browser-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
