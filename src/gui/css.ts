@@ -10,5 +10,6 @@ import { STATES_CSS } from "./states";
 import { CHIP_CSS } from "./chip";
 import { DATE_INPUT_CSS } from "./date-input";
 import { SERVER_SELECT_CSS } from "./server-select";
+import { OVERLAY_MODAL_CSS } from "./overlay-modal";
 
-export const SHARED_CSS = `${SCROLL_CSS}${LIST_CSS}${STATES_CSS}${CHIP_CSS}${DATE_INPUT_CSS}${SERVER_SELECT_CSS}`;
+export const SHARED_CSS = `${SCROLL_CSS}${LIST_CSS}${STATES_CSS}${CHIP_CSS}${DATE_INPUT_CSS}${SERVER_SELECT_CSS}${OVERLAY_MODAL_CSS}`;
