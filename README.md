@@ -3,7 +3,8 @@
 Shared SolidJS GUI kit for the OpenCode plugin side panels
 (`opencode-memory`, `opencode-notes`, `opencode-plans`, `opencode-stats`).
 
-Package: `opencode-shared`, entry `opencode-shared/gui`.
+Package: `opencode-shared`, entries `opencode-shared/gui` (Solid, ESM) and
+`opencode-shared/gui-psychoscript` (CommonJS kit for the window GUIs).
 
 ## What lives here
 
@@ -17,6 +18,26 @@ Package: `opencode-shared`, entry `opencode-shared/gui`.
 | `gui/i18n` | `createI18n`, `supportedLocale`, `useLocale`/`useT` factory, `intlTag`, `formatNumber`, `formatDate` |
 | `gui/panel` | `registerSidePanel`, `createPanelTab`, `panelText` |
 | `gui` | `SHARED_CSS` with every style the components need |
+
+## Psychoscript kit (`./gui-psychoscript`)
+
+The plugins' window GUIs are Psychoscript (CommonJS), not Solid/DOM. The
+`src/psychoscript/` kit ports the reusable surface to that shape and builds to
+`dist/psychoscript/` (CJS, committed, with a nested `type: commonjs` marker
+because this package is `type: module`):
+
+| Module | Exports |
+|---|---|
+| `psychoscript/multi-select` | `createMultiSelect` — the popover content paints its own opaque surface (the transparent-popover fix lives here) |
+| `psychoscript/states` | `emptyState`, `errorBanner`, `loadingRow`, `endMarker`, `rpcErrorMessage` |
+| `psychoscript/chip` | `statusChip` |
+| `psychoscript/scroll` | `scrollStep`, `createChunkScroll` |
+| `psychoscript/i18n` | `supportedLocale`, `intlTag`, `interpolate`, `formatNumber`, `formatDate` |
+
+All labels arrive translated — the plugin owns the copy tables. The desktop
+GUI VM resolves only host modules and relative paths (no npm resolution), so
+a plugin consumes this kit by bundling it at build time (esbuild, with
+`@opencode/*` external), never by a bare `require` at runtime.
 
 ## Rules
 
@@ -34,7 +55,7 @@ Package: `opencode-shared`, entry `opencode-shared/gui`.
 npm install --legacy-peer-deps
 npm run typecheck
 npm test
-npm run build     # dist/gui/index.js + dist/gui/index.d.ts
+npm run build     # dist/gui (Solid ESM) + dist/psychoscript (CJS kit)
 npm run dev       # rebuild on change (for the linked local setup)
 ```
 

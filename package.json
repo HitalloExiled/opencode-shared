@@ -18,10 +18,16 @@
       "types": "./dist/gui/index.d.ts",
       "import": "./dist/gui/index.js"
     },
+    "./gui-psychoscript": {
+      "types": "./dist/psychoscript/index.d.ts",
+      "require": "./dist/psychoscript/index.js",
+      "default": "./dist/psychoscript/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && tsc -p tsconfig.build.json && npm run build:psychoscript",
+    "build:psychoscript": "tsc -p tsconfig.psychoscript.json && node -e \"require('fs').writeFileSync('dist/psychoscript/package.json', JSON.stringify({ type: 'commonjs' }, null, 2))\"",
     "dev": "vite build --watch",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "bun test test"
